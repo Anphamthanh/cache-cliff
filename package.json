@@ -1,0 +1,22 @@
+{
+  "name": "cache-cliff",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A local code Q&A agent on gpt-oss:20b, traced with Sentry Agent Tracing, used to measure how context trimming breaks the prompt prefix cache.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "corpus": "node bin/corpus.js",
+    "ask": "node --import ./src/instrument.js bin/ask.js",
+    "bench": "node --import ./src/instrument.js bin/bench.js",
+    "probe": "node --import ./src/instrument.js bin/probe.js",
+    "report": "node bin/report.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@sentry/node": "^11.27.0"
+  }
+}

@@ -1,0 +1,89 @@
+
+> cache-cliff@1.0.0 bench
+> node --import ./src/instrument.js bin/bench.js naive,diet,fixed 3
+
+model load before run: 7339 ms
+query-parser      naive  PASS steps=7 in=13059 wall=20165ms prefill=12960ms (answered)
+query-parser      diet   PASS steps=7 in=11067 wall=23908ms prefill=17259ms (answered)
+query-parser      fixed  PASS steps=7 in=8320 wall=11916ms prefill=4632ms (answered)
+trust-proxy       naive  PASS steps=5 in=9460 wall=17157ms prefill=11788ms (answered)
+trust-proxy       diet   PASS steps=6 in=9328 wall=19710ms prefill=13616ms (answered)
+trust-proxy       fixed  PASS steps=7 in=8501 wall=9943ms prefill=3790ms (answered)
+etag-fn           naive  FAIL steps=5 in=13572 wall=25829ms prefill=20483ms (answered)
+etag-fn           diet   PASS steps=5 in=12882 wall=29487ms prefill=23720ms (answered)
+etag-fn           fixed  PASS steps=5 in=5182 wall=10118ms prefill=3773ms (answered)
+subdomain-offset  naive  PASS steps=9 in=31394 wall=38502ms prefill=25686ms (answered)
+subdomain-offset  diet   PASS steps=8 in=20552 wall=42338ms prefill=33635ms (answered)
+subdomain-offset  fixed  PASS steps=5 in=3876 wall=9034ms prefill=2699ms (answered)
+jsonp-name        naive  FAIL steps=2 in=628 wall=2589ms prefill=748ms (empty_answer)
+jsonp-name        diet   PASS steps=5 in=12306 wall=26945ms prefill=21207ms (answered)
+jsonp-name        fixed  PASS steps=7 in=6724 wall=11299ms prefill=3443ms (answered)
+powered-by        naive  PASS steps=4 in=6966 wall=15089ms prefill=10236ms (answered)
+powered-by        diet   PASS steps=4 in=6909 wall=15763ms prefill=10365ms (answered)
+powered-by        fixed  PASS steps=4 in=2098 wall=6581ms prefill=1653ms (answered)
+query-parser      naive  PASS steps=7 in=13059 wall=21016ms prefill=13930ms (answered)
+query-parser      diet   PASS steps=7 in=11074 wall=24074ms prefill=16712ms (answered)
+query-parser      fixed  PASS steps=4 in=2657 wall=6936ms prefill=2057ms (answered)
+trust-proxy       naive  PASS steps=5 in=9465 wall=17412ms prefill=12285ms (answered)
+trust-proxy       diet   PASS steps=5 in=8742 wall=18745ms prefill=13524ms (answered)
+trust-proxy       fixed  PASS steps=7 in=8515 wall=10601ms prefill=3898ms (answered)
+etag-fn           naive  PASS steps=5 in=13577 wall=26316ms prefill=20743ms (answered)
+etag-fn           diet   PASS steps=5 in=12882 wall=25590ms prefill=20168ms (answered)
+etag-fn           fixed  PASS steps=5 in=5187 wall=8368ms prefill=3501ms (answered)
+subdomain-offset  naive  PASS steps=9 in=31410 wall=32426ms prefill=21822ms (answered)
+subdomain-offset  diet   PASS steps=9 in=21044 wall=38683ms prefill=29828ms (answered)
+subdomain-offset  fixed  PASS steps=9 in=14924 wall=14617ms prefill=5702ms (answered)
+jsonp-name        naive  PASS steps=6 in=28455 wall=36024ms prefill=29294ms (answered)
+jsonp-name        diet   PASS steps=5 in=8424 wall=17313ms prefill=11679ms (answered)
+jsonp-name        fixed  FAIL steps=2 in=676 wall=2657ms prefill=767ms (empty_answer)
+powered-by        naive  PASS steps=4 in=6966 wall=14488ms prefill=9633ms (answered)
+powered-by        diet   PASS steps=4 in=6901 wall=15765ms prefill=10022ms (answered)
+powered-by        fixed  PASS steps=4 in=2098 wall=6609ms prefill=1578ms (answered)
+query-parser      naive  PASS steps=7 in=13066 wall=19854ms prefill=12872ms (answered)
+query-parser      diet   PASS steps=7 in=11063 wall=22224ms prefill=15804ms (answered)
+query-parser      fixed  PASS steps=4 in=2657 wall=6622ms prefill=1995ms (answered)
+trust-proxy       naive  PASS steps=5 in=9465 wall=17464ms prefill=12155ms (answered)
+trust-proxy       diet   PASS steps=5 in=8737 wall=18925ms prefill=13947ms (answered)
+trust-proxy       fixed  PASS steps=7 in=8501 wall=10071ms prefill=3722ms (answered)
+etag-fn           naive  FAIL steps=5 in=13569 wall=26166ms prefill=20624ms (answered)
+etag-fn           diet   PASS steps=5 in=12882 wall=28116ms prefill=22581ms (answered)
+etag-fn           fixed  PASS steps=5 in=5182 wall=9025ms prefill=3549ms (answered)
+subdomain-offset  naive  PASS steps=9 in=31405 wall=35964ms prefill=24858ms (answered)
+subdomain-offset  diet   PASS steps=9 in=21044 wall=43843ms prefill=33976ms (answered)
+subdomain-offset  fixed  PASS steps=9 in=14205 wall=15542ms prefill=5213ms (answered)
+jsonp-name        naive  PASS steps=6 in=28455 wall=39884ms prefill=32656ms (answered)
+jsonp-name        diet   PASS steps=5 in=8391 wall=16833ms prefill=11717ms (answered)
+jsonp-name        fixed  FAIL steps=2 in=674 wall=2342ms prefill=567ms (empty_answer)
+powered-by        naive  PASS steps=4 in=6970 wall=14177ms prefill=9259ms (answered)
+powered-by        diet   PASS steps=3 in=1202 wall=4513ms prefill=934ms (answered)
+powered-by        fixed  PASS steps=4 in=2094 wall=5826ms prefill=1377ms (answered)
+traces flushed to Sentry
+
+> cache-cliff@1.0.0 probe
+> node --import ./src/instrument.js bin/probe.js
+
+full   step 1 lib/express.js     in=787 prefill=1242ms reused=0
+full   step 2 lib/utils.js       in=2866 prefill=3369ms reused=1
+full   step 3 lib/view.js        in=4413 prefill=2626ms reused=1
+full   step 4 lib/request.js     in=8918 prefill=8108ms reused=1
+full   step 5 lib/application.js in=14084 prefill=10900ms reused=1
+full   step 6 lib/response.js    in=23158 prefill=23396ms reused=1
+window step 1 lib/express.js     in=787 prefill=1249ms reused=0
+window step 2 lib/utils.js       in=2866 prefill=3408ms reused=1
+window step 3 lib/view.js        in=3790 prefill=5921ms reused=0.048
+window step 4 lib/request.js     in=6216 prefill=10556ms reused=0.036
+window step 5 lib/application.js in=9835 prefill=17984ms reused=0.022
+window step 6 lib/response.js    in=14404 prefill=27086ms reused=0.014
+full   step 1 lib/express.js     in=787 prefill=1252ms reused=0
+full   step 2 lib/utils.js       in=2866 prefill=3423ms reused=1
+full   step 3 lib/view.js        in=4413 prefill=2653ms reused=1
+full   step 4 lib/request.js     in=8918 prefill=8183ms reused=1
+full   step 5 lib/application.js in=14084 prefill=11182ms reused=1
+full   step 6 lib/response.js    in=23158 prefill=23164ms reused=1
+window step 1 lib/express.js     in=787 prefill=1250ms reused=0
+window step 2 lib/utils.js       in=2866 prefill=3412ms reused=1
+window step 3 lib/view.js        in=3790 prefill=5895ms reused=0.048
+window step 4 lib/request.js     in=6216 prefill=10084ms reused=0.036
+window step 5 lib/application.js in=9835 prefill=18778ms reused=0.022
+window step 6 lib/response.js    in=14404 prefill=27302ms reused=0.014
+traces flushed to Sentry
